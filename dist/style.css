@@ -13,3 +13,4 @@ body.battle-mode{height:100dvh;overflow:hidden;display:flex;flex-direction:colum
 .event-options{display:grid;gap:14px;margin:24px 0;max-width:700px}.event-options button{min-height:60px;text-align:left;line-height:1.8}.growth-screen>p{line-height:1.9}
 .enemy-intent{flex-wrap:wrap}.pressure-warning{font-size:12px;color:#e9b8a1}
 .card-utilities{display:grid;grid-template-columns:44px minmax(0,1fr);min-height:44px;flex:none;border-top:1px solid #394958}.card-utilities .card-info{border-top:0;padding:4px 0;font-size:12px}.charge-direct{min-height:44px;min-width:0;border:0;border-left:1px solid #394958;border-radius:0;background:#345648;color:#d9f3d9;padding:4px 1px;font-size:12px;white-space:nowrap}.charge-direct:hover{transform:none;background:#416e59}.charge-direct:disabled{opacity:.45}
+.battle-hand{touch-action:pan-y}.card-play{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
