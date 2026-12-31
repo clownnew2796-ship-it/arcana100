@@ -1,7 +1,7 @@
-# ARCANA 100 移行準備版
+# ARCANA 100 — 百の遺物と星の塔
 
 2026-12-31 JST。Sites v21 / `c8c2eff3b1412bbb5b849ef6a2a18a6bdf114983` を取得。
-元サイトのファイル・公開設定・セーブデータを変更していません。GitHubへの送信、公開、課金は行っていません。
+元Sitesは変更せず、V22でGitHubへの移行を完了。V23では開発基盤と検証を整備する。ゲームの公開・デプロイは未実施。
 
 ## 起動
 
@@ -16,4 +16,4 @@ Python 3 がある環境でリポジトリ直下から `python3 -m http.server 8
 - `.openai/hosting.json`：元Sitesとの対応記録。GitHub Pagesの設定ではない。
 - `AGENTS.md`：Codex向け作業規則。
 
-Git履歴を含む復元方法は同梱のHANDOFF.md参照。自動デプロイ設定は含めていません。
+開発手順: docs/CODEX-SETUP.md。監査: docs/V23-AUDIT.md。自動デプロイ設定は含めていません。
