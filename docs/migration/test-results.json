@@ -1,0 +1,104 @@
+[
+  {
+    "file": "tests/attack-resolution.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: 4 awakening effects x lethal/nonlethal; repeated actions rejected\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/audit-regression.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: kill/nonkill healing, charge double/stale protection, confirmation control\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/awakening.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: awakening timing, cost, once-only, mana buff expiry\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/balance.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: self-draw prevention, costs 1-9, summoning sickness, unit pressure, heavy spell\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/characters.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: companion selection, 3 abilities, 10 character cards\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/checkpoints.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: checkpoint roundtrip, hand/mana restore, corrupt data rejected\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/combat-ui.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: separate controls, six-card paging, stable indices, direct actions and blocked actions\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/effects.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: poison damage/decay/victory, weak guard damage/duration\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/full-flow.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: 30 automated adventure flows without crash or invalid HP/mana (not a balance benchmark)\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/gestures.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: long-press preview/release, swipe paging, synthetic click suppression, cancellation\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/growth.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: replacement, retreat, fusion preview/limits/inheritance/conservation, 12 skills, rewards, camp, old saves\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/journey.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: 12 events, routes, once-only results, elite reward, conditional relics\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/mana.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: charge, spending, tap, mine, retention, refresh, reset\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/rules.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: 100 card effects, type counts, summon persistence, capacity, passive, combo, rewards, battle reset\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/simple-mode.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: simplified actions, card count, attack and fusion\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/stories.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: 3 stories x 2 branches, once-only choices, gear effects and saved progress\n",
+    "stderr": ""
+  },
+  {
+    "file": "tests/tactics.cjs",
+    "exit_code": 0,
+    "stdout": "PASS: traits, special fusion and preview, passive timing, armor, poison, reward limits\n",
+    "stderr": ""
+  }
+]

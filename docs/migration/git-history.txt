@@ -1,0 +1,142 @@
+c8c2eff3b1412bbb5b849ef6a2a18a6bdf114983 2026-12-30T14:55:13Z Update Site source
+
+ dist/evolution-ui.js | 8 ++++++++
+ dist/index.html      | 2 +-
+ dist/style.css       | 1 +
+ 3 files changed, 10 insertions(+), 1 deletion(-)
+e77db79a7df7ed3c3b3a9d6f67edbb0bde9bd71b 2026-12-30T14:42:32Z Update Site source
+
+ dist/combat-ui.js    | 2 +-
+ dist/effect-guide.js | 5 +++++
+ dist/index.html      | 2 +-
+ dist/mana.js         | 2 +-
+ tests/effects.cjs    | 1 +
+ 5 files changed, 9 insertions(+), 3 deletions(-)
+d217d0429f18d6877fbbc4b3beff290499cfeb71 2026-12-30T14:20:59Z Update Site source
+
+ dist/index.html       |  2 +-
+ dist/saves.js         | 10 ++++++++++
+ tests/checkpoints.cjs |  1 +
+ 3 files changed, 12 insertions(+), 1 deletion(-)
+57aa35f64d717fefe4f736caf8203857ea665eb4 2026-12-30T13:56:55Z Update Site source
+
+ dist/index.html   |  2 +-
+ dist/knowledge.js | 10 ++++++++++
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+da976e886c74489323d18fff404d7776cb2bcd02 2026-12-30T13:27:19Z Update Site source
+
+ dist/index.html | 2 +-
+ dist/style.css  | 1 +
+ dist/world.js   | 7 +++++++
+ 3 files changed, 9 insertions(+), 1 deletion(-)
+ee304034371f526dc6c1755a7c6d8618cb0f6c3e 2026-12-30T13:04:03Z Update Site source
+
+ dist/index.html       |  2 +-
+ dist/simple-mode.js   | 10 ++++++++++
+ tests/simple-mode.cjs |  1 +
+ 3 files changed, 12 insertions(+), 1 deletion(-)
+0f273b34af96d53232cd41cc078859aa9df8335b 2026-12-30T12:48:56Z Update Site source
+
+ dist/index.html   |  2 +-
+ dist/stories.js   | 11 +++++++++++
+ tests/stories.cjs |  1 +
+ 3 files changed, 13 insertions(+), 1 deletion(-)
+45a0001d0abecba9ea33181d68dc81700dbd87c9 2026-12-30T12:45:31Z Update Site source
+
+ dist/gestures.js    | 14 ++++++++++++++
+ dist/index.html     |  2 +-
+ dist/style.css      |  1 +
+ tests/full-flow.cjs |  1 +
+ tests/gestures.cjs  |  1 +
+ 5 files changed, 18 insertions(+), 1 deletion(-)
+08a78e161345d0f35c02bd53c1c600bd3078e9ea 2026-12-30T12:38:39Z Update Site source
+
+ dist/awakening.js           | 3 ++-
+ tests/attack-resolution.cjs | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+09c95979a8772c8cc0fe7cc0fc318a28186e7e1a 2026-12-30T12:06:40Z Update Site source
+
+ dist/awakening.js   | 14 ++++++++++++++
+ dist/index.html     |  2 +-
+ tests/awakening.cjs |  1 +
+ 3 files changed, 16 insertions(+), 1 deletion(-)
+2115c3b28b0268f77d4c196c838299520207ecae 2026-12-30T11:57:53Z Update Site source
+
+ dist/balance.js            | 2 +-
+ dist/charge-ui.js          | 4 +++-
+ dist/combat-ui.js          | 2 +-
+ dist/expansion.js          | 2 +-
+ tests/audit-regression.cjs | 1 +
+ tests/journey.cjs          | 2 +-
+ 6 files changed, 8 insertions(+), 5 deletions(-)
+8160485c398a0e370fab5f7f85c91fdd036dd5b9 2026-12-30T11:36:10Z Update Site source
+
+ dist/charge-ui.js | 3 +++
+ dist/index.html   | 2 +-
+ dist/style.css    | 1 +
+ 3 files changed, 5 insertions(+), 1 deletion(-)
+792fa6759b3e018dce8c260f320896517491a200 2026-12-30T11:26:41Z Update Site source
+
+ dist/characters.js   | 28 ++++++++++++++++++++++++++++
+ dist/index.html      |  2 +-
+ tests/characters.cjs |  1 +
+ 3 files changed, 30 insertions(+), 1 deletion(-)
+403338e38ccf3ede6d869e128cb479bf391e6efb 2026-12-30T11:17:42Z Update Site source
+
+ dist/balance.js   | 9 +++++++++
+ dist/game.js      | 2 +-
+ dist/index.html   | 2 +-
+ dist/mana.js      | 2 +-
+ dist/style.css    | 1 +
+ tests/balance.cjs | 1 +
+ 6 files changed, 14 insertions(+), 3 deletions(-)
+5205182979533c20f7ecd3119801fa2cf97e4b20 2026-12-30T11:11:44Z Update Site source
+
+ dist/index.html |  2 +-
+ dist/mana.js    | 16 ++++++++++++++++
+ tests/mana.cjs  |  1 +
+ 3 files changed, 18 insertions(+), 1 deletion(-)
+0015b6401fe27c29129163f12792c91eeb653d3e 2026-12-30T10:32:51Z Update Site source
+
+ dist/index.html   |  2 +-
+ dist/journey.js   | 41 +++++++++++++++++++++++++++++++++++++++++
+ dist/style.css    |  1 +
+ tests/journey.cjs |  1 +
+ 4 files changed, 44 insertions(+), 1 deletion(-)
+5373267d2ee3dff3d6c71d4d1da54ca34d643867 2026-12-30T10:27:42Z Update Site source
+
+ dist/game.js      |  2 +-
+ dist/index.html   |  2 +-
+ dist/style.css    |  1 +
+ dist/tactics.js   | 36 ++++++++++++++++++++++++++++++++++++
+ tests/tactics.cjs |  1 +
+ 5 files changed, 40 insertions(+), 2 deletions(-)
+93ce5974603b9c046ad2f7c2acba57ec6501a63d 2026-12-30T09:25:50Z Update Site source
+
+ dist/expansion.js |  2 +-
+ dist/growth.js    | 62 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ dist/index.html   |  2 +-
+ dist/style.css    |  1 +
+ tests/growth.cjs  | 16 ++++++++++++++
+ 5 files changed, 81 insertions(+), 2 deletions(-)
+53f5c20b49258fcf47be1dc84005870117b93249 2026-12-30T09:13:30Z Update Site source
+
+ dist/combat-ui.js   | 15 +++++++++++++++
+ dist/index.html     |  2 +-
+ dist/style.css      |  6 ++++++
+ tests/combat-ui.cjs |  1 +
+ 4 files changed, 23 insertions(+), 1 deletion(-)
+a0523118ff1461465af8ea554c0c0551db7f3965 2026-12-30T09:05:58Z Update Site source
+
+ dist/expansion.js | 23 +++++++++++++++++++++++
+ dist/index.html   |  2 +-
+ dist/style.css    |  2 ++
+ tests/rules.cjs   |  9 +++++++++
+ 4 files changed, 35 insertions(+), 1 deletion(-)
+3bfce4c1e320d7bbfbe820afd4b2f5070f9128af 2026-12-30T08:12:08Z Update Site source
+
+ .openai/hosting.json |  6 ++++++
+ dist/game.js         | 21 +++++++++++++++++++++
+ dist/index.html      |  1 +
+ dist/style.css       |  2 ++
+ 4 files changed, 30 insertions(+)
