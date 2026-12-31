@@ -1,0 +1,36 @@
+name: Import ARCANA 100 V22
+on:
+  push:
+    branches: [main]
+    paths: [arcana100-v22.bundle]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: arcana100-import-v22
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify and import the original Git history
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${GITHUB_REF}" = "refs/heads/main"
+          test -f arcana100-v22.bundle
+          echo "93e3ff2ed48e21e9e90a6c06d3014ad49b49b2212fc492827f62ea060198914d  arcana100-v22.bundle" | sha256sum -c -
+          git bundle verify arcana100-v22.bundle
+          git fetch "$PWD/arcana100-v22.bundle" refs/heads/main:refs/heads/import-v22-source
+          test "$(git rev-parse import-v22-source)" = "57bb8ecb51e9c55e552e52d02811f9a987cfaee0"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --allow-unrelated-histories --no-ff --no-commit import-v22-source
+          node scripts/test.cjs
+          git rm arcana100-v22.bundle
+          git commit -m "Import verified ARCANA 100 V22 source and original history"
+          git push origin HEAD:refs/heads/main
