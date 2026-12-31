@@ -1,0 +1,313 @@
+{
+  "creatures": [
+    "evolution-ui.js",
+    "simple-mode.js",
+    "awakening.js",
+    "journey.js",
+    "balance.js",
+    "characters.js",
+    "growth.js",
+    "stories.js",
+    "expansion.js",
+    "combat-ui.js",
+    "mana.js",
+    "tactics.js"
+  ],
+  "energy": [
+    "evolution-ui.js",
+    "simple-mode.js",
+    "awakening.js",
+    "growth.js",
+    "expansion.js",
+    "charge-ui.js",
+    "combat-ui.js",
+    "game.js",
+    "mana.js"
+  ],
+  "focus": [
+    "evolution-ui.js",
+    "simple-mode.js",
+    "awakening.js",
+    "growth.js",
+    "expansion.js",
+    "combat-ui.js",
+    "game.js",
+    "mana.js",
+    "tactics.js"
+  ],
+  "hand": [
+    "evolution-ui.js",
+    "simple-mode.js",
+    "awakening.js",
+    "journey.js",
+    "balance.js",
+    "characters.js",
+    "growth.js",
+    "stories.js",
+    "expansion.js",
+    "charge-ui.js",
+    "combat-ui.js",
+    "game.js",
+    "mana.js",
+    "gestures.js",
+    "tactics.js"
+  ],
+  "phase": [
+    "evolution-ui.js",
+    "simple-mode.js",
+    "awakening.js",
+    "journey.js",
+    "balance.js",
+    "world.js",
+    "characters.js",
+    "growth.js",
+    "stories.js",
+    "expansion.js",
+    "charge-ui.js",
+    "combat-ui.js",
+    "game.js",
+    "mana.js",
+    "gestures.js",
+    "tactics.js"
+  ],
+  "turn": [
+    "evolution-ui.js",
+    "simple-mode.js",
+    "awakening.js",
+    "balance.js",
+    "growth.js",
+    "combat-ui.js",
+    "game.js",
+    "mana.js"
+  ],
+  "block": [
+    "awakening.js",
+    "journey.js",
+    "characters.js",
+    "growth.js",
+    "stories.js",
+    "expansion.js",
+    "combat-ui.js",
+    "game.js",
+    "mana.js",
+    "tactics.js"
+  ],
+  "enemy": [
+    "awakening.js",
+    "journey.js",
+    "growth.js",
+    "expansion.js",
+    "combat-ui.js",
+    "game.js",
+    "mana.js",
+    "tactics.js"
+  ],
+  "hp": [
+    "awakening.js",
+    "journey.js",
+    "balance.js",
+    "characters.js",
+    "growth.js",
+    "stories.js",
+    "expansion.js",
+    "combat-ui.js",
+    "game.js",
+    "mana.js",
+    "tactics.js"
+  ],
+  "max": [
+    "awakening.js",
+    "journey.js",
+    "balance.js",
+    "characters.js",
+    "growth.js",
+    "stories.js",
+    "expansion.js",
+    "combat-ui.js",
+    "game.js",
+    "tactics.js"
+  ],
+  "deck": [
+    "journey.js",
+    "growth.js",
+    "combat-ui.js",
+    "game.js",
+    "tactics.js"
+  ],
+  "eliteBattle": [
+    "journey.js"
+  ],
+  "eventId": [
+    "journey.js"
+  ],
+  "eventResult": [
+    "journey.js"
+  ],
+  "floor": [
+    "journey.js",
+    "balance.js",
+    "world.js",
+    "growth.js",
+    "combat-ui.js",
+    "game.js",
+    "mana.js",
+    "tactics.js"
+  ],
+  "journeyHistory": [
+    "journey.js"
+  ],
+  "journeyRelics": [
+    "journey.js"
+  ],
+  "journeyUsed": [
+    "journey.js"
+  ],
+  "nextFloor": [
+    "journey.js",
+    "world.js"
+  ],
+  "routeEvent": [
+    "journey.js"
+  ],
+  "routeOffers": [
+    "journey.js"
+  ],
+  "seenEvents": [
+    "journey.js"
+  ],
+  "skills": [
+    "journey.js",
+    "growth.js"
+  ],
+  "upgrades": [
+    "journey.js",
+    "growth.js"
+  ],
+  "AVE": [
+    "saves.js"
+  ],
+  "companion": [
+    "characters.js",
+    "stories.js"
+  ],
+  "companionUsed": [
+    "characters.js"
+  ],
+  "discard": [
+    "growth.js",
+    "expansion.js",
+    "combat-ui.js",
+    "game.js",
+    "mana.js",
+    "tactics.js"
+  ],
+  "et": [
+    "growth.js"
+  ],
+  "exhausted": [
+    "growth.js"
+  ],
+  "fusionUsed": [
+    "growth.js"
+  ],
+  "lastSchool": [
+    "growth.js",
+    "expansion.js",
+    "combat-ui.js"
+  ],
+  "played": [
+    "growth.js",
+    "expansion.js",
+    "game.js"
+  ],
+  "relics": [
+    "growth.js",
+    "expansion.js",
+    "combat-ui.js"
+  ],
+  "reward": [
+    "growth.js",
+    "game.js",
+    "tactics.js"
+  ],
+  "rewardPicksLeft": [
+    "growth.js",
+    "tactics.js"
+  ],
+  "skillOffers": [
+    "growth.js"
+  ],
+  "summonsMade": [
+    "growth.js"
+  ],
+  "usedSkills": [
+    "growth.js"
+  ],
+  "TORY": [
+    "stories.js"
+  ],
+  "personalEquipment": [
+    "stories.js"
+  ],
+  "personalEvent": [
+    "stories.js"
+  ],
+  "personalQuests": [
+    "stories.js"
+  ],
+  "personalResult": [
+    "stories.js"
+  ],
+  "comboCount": [
+    "expansion.js"
+  ],
+  "tring": [
+    "expansion.js",
+    "game.js"
+  ],
+  "charged": [
+    "charge-ui.js",
+    "mana.js"
+  ],
+  "manaMax": [
+    "charge-ui.js",
+    "mana.js"
+  ],
+  "draw": [
+    "combat-ui.js",
+    "game.js"
+  ],
+  "intent": [
+    "combat-ui.js",
+    "game.js",
+    "mana.js",
+    "tactics.js"
+  ],
+  "log": [
+    "combat-ui.js",
+    "game.js"
+  ],
+  "PIRE": [
+    "game.js"
+  ],
+  "poisonTick": [
+    "game.js",
+    "mana.js",
+    "tactics.js"
+  ],
+  "manaCards": [
+    "mana.js"
+  ],
+  "tate": [
+    "mana.js"
+  ],
+  "armorReady": [
+    "tactics.js"
+  ],
+  "rewardStyleKey": [
+    "tactics.js"
+  ],
+  "spellsThisTurn": [
+    "tactics.js"
+  ]
+}

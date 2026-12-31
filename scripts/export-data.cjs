@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync('dist/index.html','utf8');
+const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
+const el=new Proxy({innerHTML:'',textContent:'',open:false},{get:(o,k)=>k in o?o[k]:k==='querySelectorAll'?()=>[]:()=>el});
+const ctx={window:{addEventListener(){}},document:{addEventListener(){},body:{classList:{toggle(){},remove(){},add(){}}},querySelector:()=>el,querySelectorAll:()=>[],createElement:()=>el},localStorage:{getItem:()=>null,setItem(){}},console,setTimeout(){},clearTimeout(){},confirm:()=>true};
+vm.createContext(ctx);
+for(const file of scripts)vm.runInContext(fs.readFileSync('dist/'+file,'utf8'),ctx,{filename:file});
+const out=vm.runInContext(`render=()=>{};newRun();chooseCompanion('aria');JSON.stringify({cards:cards.map(c=>({...c,type:typeOf(c),mainEffect:mainText(c),passive:passiveDescription(c),combo:comboText(c),baseStats:typeOf(c)==='クリーチャー'?creatureStats(c):null})),heroines,companions,schools,skillCatalog,events,journeyRelics,personalStories,initialState:S},null,2)`,ctx);
+const data=JSON.parse(out);fs.mkdirSync('data',{recursive:true});
+for(const [k,v]of Object.entries(data))fs.writeFileSync('data/'+k+'.json',JSON.stringify(v,null,2)+'\n');
+fs.writeFileSync('docs/migration/script-order.json',JSON.stringify(scripts,null,2)+'\n');
+console.log('Exported '+data.cards.length+' cards and '+data.heroines.length+' characters; initialState is synthetic, not a user save.');

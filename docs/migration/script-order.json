@@ -1,0 +1,21 @@
+[
+  "game.js",
+  "expansion.js",
+  "combat-ui.js",
+  "growth.js",
+  "tactics.js",
+  "journey.js",
+  "mana.js",
+  "balance.js",
+  "characters.js",
+  "charge-ui.js",
+  "awakening.js",
+  "gestures.js",
+  "stories.js",
+  "simple-mode.js",
+  "world.js",
+  "knowledge.js",
+  "saves.js",
+  "effect-guide.js",
+  "evolution-ui.js"
+]

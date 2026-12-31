@@ -1,0 +1,128 @@
+[
+  {
+    "path": "dist/awakening.js",
+    "size_bytes": 3588,
+    "sha256": "9cd85b54b11fbbfecd515aed6a6f0f4e86955f2676345a231eec74473d48e2ee",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/balance.js",
+    "size_bytes": 1425,
+    "sha256": "7de9caee8992d3b0e30117000708a7faa66c576ec304bfc1570cbb9cb337435f",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/characters.js",
+    "size_bytes": 5345,
+    "sha256": "68b6a23eee26dc87c36271eb9249512406030a00f1f74ce18c2ab95a7bce0b6b",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/charge-ui.js",
+    "size_bytes": 1297,
+    "sha256": "3c5363bc59f807e54e03dccbe3ebd934b285e5f133e0bd2e3f91e704aea447b7",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/combat-ui.js",
+    "size_bytes": 6485,
+    "sha256": "bed03225cf5680654858d7347bbe8a4f233cb417ba765835c91f57332fd4cf1a",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/effect-guide.js",
+    "size_bytes": 2368,
+    "sha256": "b638ac23370ffc989390a874db35497aeeac3f52721f96b81dcc83d85654b2b5",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/evolution-ui.js",
+    "size_bytes": 2852,
+    "sha256": "808595195b5b520375326440b595dfea64dbd0c0b05e34c92a9398d8cdb31cf6",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/expansion.js",
+    "size_bytes": 8598,
+    "sha256": "c76362cf456f540a28126834730399edf7f194ec35bb9d9e8c2e523562b4eb0f",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/game.js",
+    "size_bytes": 9630,
+    "sha256": "97cac302b85b9dba00dc68bb73deebf824f1d99f8475b55aed32724ba2a68843",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/gestures.js",
+    "size_bytes": 2448,
+    "sha256": "92aa66db147fc486a27925ff3cd40fce196fdba299e006936fd4cbe0486f0ecc",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/growth.js",
+    "size_bytes": 19262,
+    "sha256": "9a4542c4fd4e8cb25fa252269d8627094de70d21a5136ce795a8fa57f84ba668",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/index.html",
+    "size_bytes": 3712,
+    "sha256": "dd6ca499b2713da8e83803f7285c9c187766a59f41ff5a6b4bafc6047aeeecc4",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/journey.js",
+    "size_bytes": 10095,
+    "sha256": "3325fec38c65ba299ddcce348c6a976e5cbeedf35fa25c032e9db12f6fa92828",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/knowledge.js",
+    "size_bytes": 6254,
+    "sha256": "252b515cf5c8fe20e62db6781afc62eb665630f1cd8dd5f8078245ea6a450d80",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/mana.js",
+    "size_bytes": 5552,
+    "sha256": "b5db06b4cfae256e69e963f693c65c133fa5ebff39043522f2aa9a7f30cc9bea",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/saves.js",
+    "size_bytes": 3122,
+    "sha256": "5b18db1ed0b65062c7229abe9ac7037ee5d4d7017f80ebe38ab59e5c14460e75",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/simple-mode.js",
+    "size_bytes": 2788,
+    "sha256": "0ab20b1f5b44c0888af936bf9ffe292c66182328bd5d9e828b8e3dd31ac72d4d",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/stories.js",
+    "size_bytes": 4669,
+    "sha256": "fb193c4ea49ffdef7c352041bb1809cb6ab25cd7e51cdf2114f65615ea684a40",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/style.css",
+    "size_bytes": 15848,
+    "sha256": "ccd0faad0270835f74ace09e2977bdd45fcd581d1492a0e4574196fa5a4fe715",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/tactics.js",
+    "size_bytes": 6872,
+    "sha256": "f83d82e8fb7fe67110b18fd25ed8cbba0b20d96bfc7c3ee1a3216ce141a77a01",
+    "classification": "source-code"
+  },
+  {
+    "path": "dist/world.js",
+    "size_bytes": 3540,
+    "sha256": "67b9d6a771afb3ee552aca5134f3380e66e73b08f82f64cc51a8e9ff0f8f18db",
+    "classification": "source-code"
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "hp": 65,
+  "max": 65,
+  "floor": 1,
+  "deck": [
+    0,
+    1,
+    10,
+    20,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8
+  ],
+  "phase": "battle",
+  "log": [
+    "相棒：焔の剣士アリア"
+  ],
+  "skills": [],
+  "upgrades": {},
+  "manaMax": 2,
+  "manaCards": [],
+  "charged": false,
+  "journeyRelics": [],
+  "seenEvents": [],
+  "journeyHistory": [],
+  "journeyUsed": {
+    "spell": false
+  },
+  "armorReady": true,
+  "spellsThisTurn": 0,
+  "creatures": [],
+  "relics": [],
+  "lastSchool": -1,
+  "comboCount": 0,
+  "usedSkills": [],
+  "exhausted": [],
+  "fusionUsed": 0,
+  "summonsMade": 0,
+  "enemy": {
+    "hp": 34,
+    "max": 34,
+    "poison": 0,
+    "weak": 0
+  },
+  "draw": [
+    8,
+    7,
+    1,
+    0,
+    4
+  ],
+  "discard": [],
+  "hand": [
+    3,
+    2,
+    10,
+    20,
+    6
+  ],
+  "turn": 1,
+  "focus": 0,
+  "personalQuests": {},
+  "personalEquipment": {},
+  "companionUsed": {},
+  "energy": 2,
+  "block": 0,
+  "played": 0,
+  "intent": "attack",
+  "companion": "aria"
+}

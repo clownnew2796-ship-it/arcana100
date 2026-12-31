@@ -1,0 +1,41 @@
+const journeyRelics=[
+{id:'solo',name:'孤高の牙',text:'味方が1体だけなら、ターン終了時に敵へ3追加ダメージ。'},
+{id:'chorus',name:'群星の旗',text:'味方が3体以上なら、ターン開始時に防御+3。'},
+{id:'venom',name:'蛇の香炉',text:'敵の毒が3以上なら、ターン開始時に毒+1。'},
+{id:'sage',name:'賢者の印',text:'各ターン最初の呪文使用後、防御+3。'},
+{id:'bond',name:'接合の心臓',text:'融合成功時、自分のHPを3回復。'},
+{id:'resolve',name:'不屈の灯',text:'HPが半分以下なら、ターン開始時に防御+4。'}];
+const events=[
+{id:'spring',name:'月の泉',story:'水面に、疲れた旅人の姿が映る。',options:[['泉の水を飲む：HP+12','heal',12],['立ち去る','none',0]]},
+{id:'altar',name:'契約の祭壇',story:'祭壇は生命と引き換えに遺物を差し出す。',options:[['最大HP-5、条件付き遺物を獲得','relicMax',5],['契約しない','none',0]]},
+{id:'smith',name:'放浪の鍛冶師',story:'火床のそばで、道具を手入れする音が響く。',options:[['HP-6、デッキの1枚をランダム強化','upgradePay',6],['道具を借りずに進む','none',0]]},
+{id:'library',name:'忘れられた書庫',story:'棚には魔術の写本が残されている。',options:[['呪文カードを1枚獲得','spell',0],['静かに休む：HP+5','heal',5]]},
+{id:'nest',name:'守護獣の巣',story:'幼い獣が、あなたの手札に興味を示す。',options:[['クリーチャーを1枚獲得','creature',0],['食料を分ける：HP-3、最大HP+4','maxTrade',3]]},
+{id:'merchant',name:'仮面の商人',story:'商人は古い遺物をひとつだけ並べる。',options:[['HP-8、条件付き遺物を獲得','relicPay',8],['取引を断る','none',0]]},
+{id:'garden',name:'毒草の庭',story:'紫の花が、攻撃と治療の両方に使えそうだ。',options:[['毒カードを1枚獲得','poison',0],['薬草を採る：HP+7','heal',7]]},
+{id:'mirror',name:'選別の鏡',story:'鏡は、旅に必要のないものを問いかける。',options:[['デッキの最後の1枚を外す（最低8枚）','remove',0],['今のデッキを守る：HP+4','heal',4]]},
+{id:'camp',name:'旅人の焚き火',story:'先客が、温かい食事と冒険譚を用意している。',options:[['食事をとる：HP+10','heal',10],['修練する：最大HP+3','max',3]]},
+{id:'ruins',name:'崩れた宝物庫',story:'奥に宝箱が見える。瓦礫を越えるには傷を負うだろう。',options:[['HP-5、カードを2枚獲得','cardsPay',5],['安全な通路：HP+3','heal',3]]},
+{id:'oracle',name:'星詠みの導き',story:'星詠みは、あなたに足りない力を指し示す。',options:[['未習得のスキルをランダムに1つ獲得','skill',0],['生命力を授かる：最大HP+4','max',4]]},
+{id:'forge',name:'融合炉の残火',story:'消えかけた炉に、接合の力が宿っている。',options:[['HP-4、未所持の遺物を1つ獲得','relicPay',4],['残火で暖まる：HP+6','heal',6]]}
+];
+function initJourney(){if(!S)return;S.journeyRelics??=[];S.seenEvents??=[];S.journeyHistory??=[];S.journeyUsed??={}}
+const ownsJourneyRelic=id=>S.journeyRelics.includes(id);
+const journeyStart=startBattle,journeyBegin=beginTurn,journeyEnd=endTurn,journeyPlay=play,journeyFuse=fuseUnit,journeyRewards=checkWin,journeyRender=render,journeySkills=showSkills;
+advanceFloor=function(){initJourney();S.nextFloor=S.floor+1;S.phase='route';S.routeOffers=shuffle(events.filter(e=>!S.seenEvents.includes(e.id)));if(!S.routeOffers.length)S.routeOffers=shuffle(events);S.routeEvent=S.routeOffers[0].id;delete S.routeOffers;save();render()};
+function enterNextBattle(elite=false){S.floor=S.nextFloor;S.nextFloor=null;S.eliteBattle=elite;startBattle();if(elite){S.enemy.max+=12;S.enemy.hp+=12;say('強敵：HP+12、撃破時に条件付き遺物')}save();render()}
+function pickRoute(route){if(S.phase!=='route'||!['battle','event','rest'].includes(route))return;initJourney();S.journeyHistory.push({floor:S.nextFloor,route});if(route==='battle')enterNextBattle(true);else if(route==='rest'){S.hp=Math.min(S.max,S.hp+10);enterNextBattle(false)}else{S.phase='event';S.eventId=S.routeEvent;S.eventResult=null;save();render()}}
+function addJourneyRelic(){let r=shuffle(journeyRelics.filter(r=>!ownsJourneyRelic(r.id)))[0];if(r){S.journeyRelics.push(r.id);return r.name+'を獲得'}S.hp=Math.min(S.max,S.hp+8);return '全遺物所持済み：HP+8'}
+function addEventCards(kind,count=1){let pool=shuffle(cards.filter(c=>!S.deck.includes(c.id)&&(kind==='spell'?typeOf(c)==='呪文':kind==='creature'?typeOf(c)==='クリーチャー':kind==='poison'?c.kind===3:true)));let chosen=pool.slice(0,count);S.deck.push(...chosen.map(c=>c.id));return chosen.length?chosen.map(c=>c.name).join('、')+'を獲得':'対象カード所持済み：変化なし'}
+function eventAvailable(option){let [label,kind,n]=option;if(['relicPay','upgradePay','cardsPay','maxTrade'].includes(kind)&&S.hp<=n)return false;if(kind==='relicMax'&&S.max<=n+10)return false;if(kind==='remove'&&S.deck.length<=8)return false;if(kind==='upgradePay'&&!S.deck.some(id=>(S.upgrades[id]||0)<2))return false;return true}
+function chooseEvent(index){if(S.phase!=='event'||S.eventResult!==null)return;let e=events.find(e=>e.id===S.eventId),o=e?.options[index];if(!o||!eventAvailable(o))return;let [label,kind,n]=o,result='変化なし';switch(kind){case 'heal':{let old=S.hp;S.hp=Math.min(S.max,S.hp+n);result='HP '+old+' → '+S.hp;break}case 'max':S.max+=n;S.hp+=n;result='最大HP・現在HP+'+n;break;case 'relicMax':S.max-=n;S.hp=Math.min(S.hp,S.max);result='最大HP-'+n+' / '+addJourneyRelic();break;case 'relicPay':S.hp-=n;result='HP-'+n+' / '+addJourneyRelic();break;case 'upgradePay':{S.hp-=n;let id=shuffle(S.deck.filter(id=>(S.upgrades[id]||0)<2))[0];S.upgrades[id]=(S.upgrades[id]||0)+1;result='HP-'+n+' / '+card(id).name+'を強化';break}case 'spell':case 'creature':case 'poison':result=addEventCards(kind);break;case 'maxTrade':S.hp-=n;S.max+=4;result='HP-'+n+' / 最大HP+4';break;case 'remove':{let id=S.deck.pop();delete S.upgrades[id];result=card(id).name+'を外した';break}case 'cardsPay':S.hp-=n;result='HP-'+n+' / '+addEventCards('all',2);break;case 'skill':{let sk=shuffle(skillCatalog.filter(s=>!S.skills.includes(s.id)))[0];if(sk){S.skills.push(sk.id);result=sk.name+'を習得'}else{S.hp=Math.min(S.max,S.hp+8);result='全スキル習得済み：HP+8'}break}}S.seenEvents.push(e.id);S.eventResult=result;say(e.name+'：'+result);save();render()}
+function finishEvent(){if(S.phase!=='event'||S.eventResult===null)return;enterNextBattle(false)}
+startBattle=function(){initJourney();S.journeyUsed={};journeyStart()};
+beginTurn=function(){initJourney();journeyBegin();if(S.phase!=='battle')return;S.journeyUsed.spell=false;if(ownsJourneyRelic('chorus')&&S.creatures.length>=3)S.block+=3;if(ownsJourneyRelic('venom')&&S.enemy.poison>=3)S.enemy.poison++;if(ownsJourneyRelic('resolve')&&S.hp<=S.max/2)S.block+=4;save();render()};
+endTurn=function(){initJourney();if(S.phase==='battle'&&ownsJourneyRelic('solo')&&S.creatures.length===1){damage(3);if(checkWin()){save();render();return}}journeyEnd()};
+play=function(k){let c=card(S.hand[k]);if(!c||!canPlay(c))return;let trigger=typeOf(c)==='呪文'&&ownsJourneyRelic('sage')&&!S.journeyUsed.spell;journeyPlay(k);if(trigger){S.journeyUsed.spell=true;S.block+=3;save();render()}};
+fuseUnit=function(...args){let success=journeyFuse(...args);if(success&&ownsJourneyRelic('bond')){S.hp=Math.min(S.max,S.hp+3);save();render()}return success};
+checkWin=function(){let battle=S.phase==='battle',won=journeyRewards();if(won&&battle&&S.eliteBattle){initJourney();say('強敵の戦利品：'+addJourneyRelic());S.eliteBattle=false;save()}return won};
+showSkills=function(){journeySkills();let d=document.querySelector('#battle-info');d.querySelector('.detail-actions').insertAdjacentHTML('beforebegin','<h3>条件付き遺物（設置枠を使わない）</h3>'+S.journeyRelics.map(id=>{let r=journeyRelics.find(r=>r.id===id);return `<p><b>${r.name}</b><br>${r.text}</p>`}).join(''))};
+render=function(){if(S)initJourney();if(view==='battle'&&S&&['route','event'].includes(S.phase)){document.body.classList.remove('battle-mode');let body='';if(S.phase==='route'){let e=events.find(e=>e.id===S.routeEvent);body=`<div class="eyebrow">CHOOSE YOUR PATH</div><h1>${S.nextFloor}階へ続く道</h1><p class="sub">HP ${S.hp}/${S.max}。どの道も次の階の戦闘に続きます。強敵だけHPが12高く、条件付き遺物が手に入ります。</p><div class="skill-choices"><article class="skill-choice"><h2>強敵の道</h2><p>敵のHP+12。撃破時、未所持の条件付き遺物を1つ獲得。</p><button onclick="pickRoute('battle')">強敵に挑む</button></article><article class="skill-choice"><h2>探索の道</h2><p>イベント：${e.name}。取引や発見のあと通常戦へ。</p><button onclick="pickRoute('event')">探索する</button></article><article class="skill-choice"><h2>休息の道</h2><p>HPを10回復してから通常戦へ。</p><button onclick="pickRoute('rest')">休んで進む</button></article></div>`}else{let e=events.find(e=>e.id===S.eventId);body=`<div class="eyebrow">EXPLORATION EVENT</div><h1>${e.name}</h1><p>${e.story}</p><p class="sub">HP ${S.hp}/${S.max} · デッキ ${S.deck.length}枚</p>${S.eventResult===null?`<div class="event-options">${e.options.map((o,i)=>`<button ${eventAvailable(o)?'':'disabled'} onclick="chooseEvent(${i})">${o[0]}</button>`).join('')}</div><p class="sub">支払いでHPが0になる選択はできません。ランダム獲得の内容は選択後に確定し、保存されます。</p>`:`<section class="fusion-preview"><h2>結果</h2><p>${S.eventResult}</p></section><button class="primary skip-reward" onclick="finishEvent()">次の戦闘へ</button>`}`;}document.querySelector('#app').innerHTML='<section class="growth-screen">'+body+'</section>';return}journeyRender()};
+if(S){initJourney();save()}render();

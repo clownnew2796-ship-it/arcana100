@@ -1,0 +1,5 @@
+const chargeHandTile=handTile,chargeRender=render;
+handTile=function(c,k){let html=chargeHandTile(c,k),disabled=S.charged||S.manaMax>=10;let label=S.manaMax>=10?'上限':S.charged?'済':'チャージ';let info=`<button class="card-info" onclick="inspect(${c.id},${k})" aria-label="${c.name}の詳細">詳細</button>`;return html.replace(info,`<div class="card-utilities">${info}<button class="charge-direct" ${disabled?'disabled':''} onclick="directCharge(${k},${c.id})" aria-label="${c.name}をマナチャージ">${label}</button></div>`)};
+render=function(){chargeRender();if(view==='battle'&&S?.phase==='battle'){document.querySelector('.hand-heading>span').innerHTML=`手札 <b>${S.hand.length}</b>枚 <small>${S.manaMax>=10?'マナ上限10':S.charged?'このターンはチャージ済み':'カード下のチャージでマナ+1'}</small>`}};render();
+
+function directCharge(k,id){if(S.phase!=='battle'||S.hand[k]!==id||S.charged||S.manaMax>=10)return;gameDialog('マナチャージの確認',`<p>${card(id).name}をマナに置きます。</p><p>この戦闘中はカードとして使えなくなります。マナ ${S.energy}/${S.manaMax} → ${S.energy+1}/${S.manaMax+1}</p><button class="primary" onclick="if(chargeMana(${k},${id}))closeGrowthDialog()">チャージする</button>`)}

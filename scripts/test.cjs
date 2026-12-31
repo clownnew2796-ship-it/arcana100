@@ -1,0 +1,1 @@
+const fs=require('node:fs'),cp=require('node:child_process');let failed=0;for(const f of fs.readdirSync('tests').filter(f=>f.endsWith('.cjs')).sort()){console.log('\n'+f);const r=cp.spawnSync(process.execPath,['tests/'+f],{stdio:'inherit'});if(r.status!==0)failed++;}process.exitCode=failed?1:0;
